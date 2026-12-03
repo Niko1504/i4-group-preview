@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '<div class="hint">Сохранённые в браузере заявки: <button class="btn btn-dark" type="button" id="clearBtn" style="padding:6px 12px;font-size:12.5px">очистить</button></div></div>';
 
     const statusEl = document.getElementById('sendStatus');
-    const ENDPOINT = ''; // например https://formspree.io/f/abcdefgh — заполняется после подключения сервиса
+    const ENDPOINT = 'https://formspree.io/f/xkjbwoqp';
 
     if (!ENDPOINT) {
       statusEl.textContent = 'Кнопка «Отправить письмом» откроет готовое письмо на ' + MAIL + '. Автоматическая отправка включится после подключения сервиса.';
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Описание': get('desc')
         })
       }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j && j.success) {
+        if (j && (j.ok === true || j.success === true)) {
           statusEl.textContent = 'Заявка отправлена. Ответим на ' + get('email') + ' или в Telegram.';
           form.reset();
         } else {
