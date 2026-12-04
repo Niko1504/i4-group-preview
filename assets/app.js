@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (j && (j.ok === true || j.success === true)) {
           statusEl.textContent = 'Заявка отправлена. Ответим на ' + get('email') + ' или в Telegram.';
           form.reset();
+          try { window.dispatchEvent(new CustomEvent('i4:lead', { detail: { form: 'application' } })); } catch (err) {}
         } else {
           statusEl.textContent = 'Не удалось отправить автоматически. Скопируйте заявку или нажмите «Отправить письмом».';
         }
